@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -21,3 +23,15 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/admin', fn() => '管理画面（準備中）')->name('admin.index');
 });
+
+// お問い合わせ入力画面
+Route::get('/', [ContactController::class, 'index']);
+
+// お問い合わせ確認画面
+Route::post('/contacts/confirm', [ContactController::class, 'confirm']);
+
+// お問い合わせ保存
+Route::post('/contacts', [ContactController::class, 'store']);
+
+// サンクスページ
+Route::get('/thanks', [ContactController::class, 'thanks']);
