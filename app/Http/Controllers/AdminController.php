@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IndexContactRequest;
 use App\Models\Category;
 use App\Models\Contact;
+use App\Models\Tag;
 
 class AdminController extends Controller
 {
@@ -29,17 +30,17 @@ class AdminController extends Controller
         }
 
         // 性別検索（0は全て）
-        if (! empty($validated['gender'])) {
+        if (!empty($validated['gender'])) {
             $query->where('gender', $validated['gender']);
         }
 
         // カテゴリ検索
-        if (! empty($validated['category_id'])) {
+        if (!empty($validated['category_id'])) {
             $query->where('category_id', $validated['category_id']);
         }
 
         // 日付検索
-        if (! empty($validated['date'])) {
+        if (!empty($validated['date'])) {
             $query->whereDate('created_at', $validated['date']);
         }
 
@@ -49,8 +50,9 @@ class AdminController extends Controller
             ->paginate(7);
 
         $categories = Category::all();
+        $tags = Tag::all();
 
-        return view('admin.index', compact('contacts', 'categories'));
+        return view('admin.index', compact('contacts', 'categories', 'tags'));
     }
 
     /**
