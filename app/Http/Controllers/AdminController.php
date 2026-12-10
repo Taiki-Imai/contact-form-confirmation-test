@@ -47,7 +47,8 @@ class AdminController extends Controller
         // 新着順・7件ごとのページネーション
         $contacts = $query->latest()
             ->orderByDesc('id')
-            ->paginate(7);
+            ->paginate(7)
+            ->withQueryString();
 
         $categories = Category::all();
         $tags = Tag::all();
